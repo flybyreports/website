@@ -1,0 +1,87 @@
+/* Home page only. The other pages use style.css. Colours follow the app. */
+:root {
+  --bg:#FEF7FF; --fg:#1D1B20; --muted:#49454F; --brand:#6750A4; --on-brand:#FFFFFF;
+  --card:#F3EDF7; --line:#CAC4D0; --soft:#E8DEF8; --on-soft:#4A4458; --bezel:#1D1B20;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#141218; --fg:#E6E0E9; --muted:#CAC4D0; --brand:#D0BCFF; --on-brand:#381E72;
+    --card:#211F26; --line:#49454F; --soft:#4A4458; --on-soft:#E8DEF8; --bezel:#000000;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 Roboto, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--brand); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.stage { max-width: 1120px; margin: 0 auto; padding: 44px 24px 24px;
+  display: grid; grid-template-columns: 208px 340px minmax(0, 1fr); gap: 40px; align-items: start; }
+
+/* Left: the list of screens */
+.brand { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 500; color: var(--fg); text-decoration: none; margin-bottom: 20px; }
+.brand img { width: 28px; height: 28px; }
+.screens h2 { font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 18px 12px 6px; }
+.screens button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 999px;
+  padding: 0 14px; min-height: 40px; font-weight: 500; font-size: 15px; cursor: pointer; }
+.screens button:hover { background: var(--card); }
+.screens button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }
+
+/* Middle: the phone */
+.phone { margin: 0; }
+.bezel { position: relative; background: var(--bezel); border-radius: 52px; padding: 10px; box-shadow: 0 24px 60px rgba(29, 27, 32, .18); }
+.bezel img { display: block; width: 100%; height: auto; aspect-ratio: 1320 / 2868; border-radius: 42px; background: var(--card); }
+.bezel::before { content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 92px; height: 26px; border-radius: 999px; background: #000; }
+.phone figcaption { margin-top: 16px; text-align: center; font-size: 14px; color: var(--muted); min-height: 44px; }
+
+/* Right: what it is, and the download */
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin: 6px 0 12px; }
+h1 { font-size: 40px; line-height: 1.12; font-weight: 500; margin: 0 0 16px; text-wrap: balance; }
+.pitch p { color: var(--muted); margin: 0 0 14px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--fg); margin: 24px 0; }
+.facts div { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); }
+.facts div:nth-child(odd) { border-right: 1px solid var(--line); }
+.facts div:nth-child(even) { padding-left: 14px; }
+.facts b { display: block; font-size: 24px; font-weight: 500; line-height: 1.2; }
+.facts span { font-size: 14px; color: var(--muted); }
+.get { display: grid; gap: 10px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px;
+  font-size: 16px; font-weight: 500; text-decoration: none; border: 1px solid transparent; }
+.btn.primary { background: var(--brand); color: var(--on-brand); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.soon { background: var(--soft); color: var(--on-soft); cursor: default; }
+.btn small { font-size: 13px; font-weight: 400; opacity: .85; }
+.pitch .managed { margin: 18px 0 0; padding: 14px 16px; background: var(--card); border-radius: 16px; font-size: 15px; color: var(--fg); }
+.pitch .managed b { font-weight: 500; }
+
+/* Below: the details people (and Google) look for */
+.more { max-width: 1120px; margin: 0 auto; padding: 24px 24px 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.more section { border-top: 1px solid var(--line); padding-top: 16px; }
+.more h2 { font-size: 16px; font-weight: 500; margin: 0 0 6px; color: var(--brand); }
+.more p { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+footer { max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+@media (max-width: 1000px) {
+  .stage { grid-template-columns: 300px minmax(0, 1fr); gap: 28px; }
+  .screens { grid-column: 1 / -1; }
+  .screens .list { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+  .screens h2 { display: none; }
+  .screens button { width: auto; white-space: nowrap; background: var(--card); min-height: 44px; }
+  .brand { margin-bottom: 14px; }
+}
+@media (max-width: 700px) {
+  .stage { grid-template-columns: minmax(0, 1fr); padding: 24px 16px 16px; gap: 24px; }
+  .pitch { order: 2; }
+  .screens { order: 1; display: contents; }
+  .screens .brand { order: 0; margin: 0; }
+  .screens .list { order: 3; margin: 0 -16px; padding: 0 16px 6px; }
+  .phone { order: 4; max-width: 300px; margin: 0 auto; }
+  h1 { font-size: 32px; }
+  .more { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 40px; }
+  footer { padding: 0 16px 32px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bezel img { transition: opacity .15s ease; }
+  .bezel img.swap { opacity: 0; }
+}

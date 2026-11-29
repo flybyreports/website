@@ -1,22 +1,108 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flyby Reports</title><link rel="stylesheet" href="style.css"></head>
-<body><main>
-<nav><a href="index.html">Flyby Reports</a><a href="privacy.html">Privacy</a></nav>
-<h1>Flyby Reports</h1>
-<p class="muted">Job site photos and reports for contractors, kept apart from your personal photos.</p>
-<div class="card">
-<p>Flyby Reports is an iPhone app for people who inspect and document job sites. Take photos and video, mark them up, talk through what you see, and turn it into a report you can send as a PDF.</p>
-<ul>
-<li>Work photos stay in the app, sorted by job, not in your camera roll.</li>
-<li>Each photo records when and where it was taken.</li>
-<li>Reports are written on the phone from what you say and capture.</li>
-<li>Optional backup to your own Google Drive, in a folder per job.</li>
-</ul>
+<title>Flyby Reports: job site photos and reports</title>
+<meta name="description" content="Walk the site, talk, and send a clean PDF report. Your team's photos and reports stay in one company account. Download Flyby Reports for iPhone.">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+<link rel="stylesheet" href="home.css"></head>
+<body>
+<main class="stage">
+
+<nav class="screens" aria-label="App screens">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="">Flyby Reports</a>
+  <div class="list" id="screens">
+    <h2>Start</h2>
+    <button type="button" data-shot="home" data-note="Start a photo, a scan or a report from Home." aria-pressed="true">Home</button>
+    <h2>On site</h2>
+    <button type="button" data-shot="jobs" data-note="Every job, with its address and where it stands." aria-pressed="false">Jobs</button>
+    <button type="button" data-shot="job" data-note="A job's photos, reports and paperwork in one place." aria-pressed="false">Job photos</button>
+    <button type="button" data-shot="photo" data-note="Each photo keeps its time, place, tags and notes." aria-pressed="false">Photo details</button>
+    <button type="button" data-shot="map" data-note="See where on the site each photo was taken." aria-pressed="false">Photo map</button>
+    <button type="button" data-shot="library" data-note="Search every photo across all your jobs." aria-pressed="false">Library</button>
+    <h2>Reports</h2>
+    <button type="button" data-shot="report" data-note="The report is drafted from your photos and what you said." aria-pressed="false">Report</button>
+    <button type="button" data-shot="signoff" data-note="Get a client or manager to sign off, then send the PDF." aria-pressed="false">Sign-off</button>
+    <h2>Team</h2>
+    <button type="button" data-shot="team" data-note="Admins, editors and free view-only members." aria-pressed="false">My team</button>
+    <button type="button" data-shot="invite" data-note="Invite someone by email and pick what they can do." aria-pressed="false">Invite</button>
+    <h2>Account</h2>
+    <button type="button" data-shot="plans" data-note="Pick a plan in the app. One plan covers the whole team." aria-pressed="false">Plans</button>
+    <button type="button" data-shot="account" data-note="Your profile, team, plan and integrations." aria-pressed="false">Account</button>
+  </div>
+</nav>
+
+<figure class="phone">
+  <div class="bezel"><img id="shot" src="shots/home.jpg" width="690" height="1500" alt="Flyby Reports on an iPhone: Home"></div>
+  <figcaption id="note" aria-live="polite">Start a photo, a scan or a report from Home.</figcaption>
+</figure>
+
+<div class="pitch">
+  <p class="eyebrow">For contractors and inspectors</p>
+  <h1>Job site photos and reports, shared with your team</h1>
+  <p>Walk the site and say what you see. Flyby Reports files your photos by job, drafts the report from your own words, and sends a clean PDF to your client.</p>
+  <p>Everything is saved to your company's account, so your team sees the same jobs and nothing is lost with a phone.</p>
+
+  <div class="facts">
+    <div><b>14 days</b><span>free to try</span></div>
+    <div><b>Unlimited</b><span>reports on every plan</span></div>
+    <div><b>$9.99</b><span>a month to start</span></div>
+    <div><b>Free</b><span>view-only teammates</span></div>
+  </div>
+
+  <div class="get" id="download">
+    <a class="btn primary" href="https://apps.apple.com/app/id6835507781">Download for iPhone</a>
+    <span class="btn soon" role="note">Android <small>coming soon</small></span>
+  </div>
+  <p class="managed"><b>Everything is managed in the app.</b> Sign in with your email, invite your team and choose your plan there. There's nothing to set up on the web.</p>
 </div>
-<h2>Google Drive backup</h2>
-<p>If you connect Google Drive, Flyby Reports copies your photos, videos, report PDFs and scanned documents to a "Flyby Reports" folder in your own Drive. The app can only see the files it created there. It cannot read anything else in your Drive.</p>
-<p>See the <a href="privacy.html">privacy policy</a> for details.</p>
-<h2>Contact</h2>
-<p><a href="mailto:flybyreports@gmail.com">flybyreports@gmail.com</a></p>
-</main></body></html>
+
+</main>
+
+<div class="more">
+  <section>
+    <h2>Work photos stay with the work</h2>
+    <p>Photos and video go into the job, not into anyone's personal camera roll. Remove someone from the team and the company's work leaves their phone.</p>
+  </section>
+  <section>
+    <h2>Google Drive copy (optional)</h2>
+    <p>If you connect Google Drive, Flyby Reports copies your photos, videos, report PDFs and scanned documents to a "Flyby Reports" folder in your own Drive. The app can only see the files it created there. It cannot read anything else in your Drive.</p>
+  </section>
+  <section>
+    <h2>Connect your other tools</h2>
+    <p>Every plan includes API keys and webhooks for your CRM, spreadsheets or Zapier. <a href="api.html">How the API works</a></p>
+  </section>
+</div>
+
+<footer>
+  <span>© 2026 Boogli Inc.</span>
+  <a href="privacy.html">Privacy</a>
+  <a href="api.html">API</a>
+  <a href="mailto:flybyreports@gmail.com">flybyreports@gmail.com</a>
+</footer>
+
+<script>
+(function () {
+  var list = document.getElementById('screens'), shot = document.getElementById('shot'), note = document.getElementById('note');
+  var buttons = Array.prototype.slice.call(list.querySelectorAll('button'));
+  function show(b) {
+    buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    var next = new Image();
+    shot.classList.add('swap');
+    next.onload = next.onerror = function () {
+      shot.src = next.src;
+      shot.alt = 'Flyby Reports on an iPhone: ' + b.textContent;
+      note.textContent = b.dataset.note;
+      shot.classList.remove('swap');
+    };
+    next.src = 'shots/' + b.dataset.shot + '.jpg';
+  }
+  list.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b); });
+  // Tapping the phone moves on to the next screen.
+  shot.addEventListener('click', function () {
+    var i = buttons.findIndex(function (x) { return x.getAttribute('aria-pressed') === 'true'; });
+    show(buttons[(i + 1) % buttons.length]);
+  });
+})();
+</script>
+</body></html>
