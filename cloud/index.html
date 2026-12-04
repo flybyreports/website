@@ -16,6 +16,8 @@ h1{font-size:26px;line-height:1.2;margin:4px 0 4px}h2{font-size:20px;margin:0 0 
 figure{margin:14px 0}figure img,figure video{width:100%;height:auto;border-radius:10px;display:block;background:var(--line)}figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}.grid a{display:block}.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
 a{color:var(--brand)}.btn{display:inline-block;margin-top:12px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;font-size:14px}
+.view{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:10;cursor:zoom-out}.view img{max-width:100%;max-height:100%;object-fit:contain}
+.view button{position:absolute;top:12px;right:12px;font:600 15px/1 inherit;color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:999px;padding:10px 14px;cursor:pointer}
 footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
 </style></head>
 <body><main id="page"><p class="soft" id="wait">Loading…</p></main>
@@ -35,11 +37,35 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
     document.title = "Link not available · Flyby Reports";
     show(add(el("header"), el("h1", "", "This link isn't available"), el("p", "soft", "It may have been switched off. Ask the company that sent it for a new one.")));
   }
+  // Full-size photos open over the page, and PDFs are fetched and opened from here, so the address bar keeps this site's address.
+  function enlarge(link, url, alt) {
+    link.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var v = el("div", "view"), i = el("img"), b = el("button", "", "Close");
+      i.src = url; i.alt = alt || "Job photo"; b.type = "button";
+      function close() { v.remove(); document.removeEventListener("keydown", key); }
+      function key(e) { if (e.key === "Escape") close(); }
+      v.addEventListener("click", close); document.addEventListener("keydown", key);
+      add(v, i, b); document.body.appendChild(v); b.focus();
+    });
+  }
+  function openPdf(link, url) {
+    link.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (link.dataset.busy) return;
+      link.dataset.busy = "1"; var label = link.textContent; link.textContent = "Opening…";
+      fetch(url, { referrerPolicy: "no-referrer" })
+        .then(function (r) { if (!r.ok) throw new Error("gone"); return r.blob(); })
+        .then(function (b) { location.assign(URL.createObjectURL(new Blob([b], { type: "application/pdf" }))); })
+        .catch(function () { location.assign(url); })
+        .then(function () { setTimeout(function () { link.textContent = label; delete link.dataset.busy; }, 1500); });
+    });
+  }
   function media(p) {
     if (!p) return null;
     var f = el("figure"), m;
     if (p.video) { m = el("video"); m.controls = true; m.preload = "metadata"; m.src = p.url; f.appendChild(m); }
-    else { m = el("img"); m.loading = "lazy"; m.alt = p.caption || "Job photo"; m.src = p.url; var a = el("a"); a.href = p.url; a.appendChild(m); f.appendChild(a); }
+    else { m = el("img"); m.loading = "lazy"; m.alt = p.caption || "Job photo"; m.src = p.url; var a = el("a"); a.href = p.url; a.appendChild(m); enlarge(a, p.url, p.caption); f.appendChild(a); }
     if (p.caption) f.appendChild(el("figcaption", "", p.caption));
     return f;
   }
@@ -54,7 +80,7 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
       else if (s.kind === "photo") { var m = media(s.photo); if (m) c.appendChild(m); }
       else if (s.text) c.appendChild(el("p", "", s.text));
     });
-    var pdf = el("a", "btn", "Open the PDF"); pdf.href = r.pdf; c.appendChild(pdf);
+    var pdf = el("a", "btn", "Open the PDF"); pdf.href = r.pdf; openPdf(pdf, r.pdf); c.appendChild(pdf);
     return c;
   }
   function draw(d) {
@@ -63,7 +89,7 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
     var parts = [head].concat(d.reports.map(report));
     if (d.photos.length) {
       var g = el("div", "grid");
-      d.photos.forEach(function (p) { var a = el("a"), i = el("img"); a.href = p.url; i.loading = "lazy"; i.alt = p.caption || "Job photo"; i.src = p.url; a.appendChild(i); g.appendChild(a); });
+      d.photos.forEach(function (p) { var a = el("a"), i = el("img"); a.href = p.url; i.loading = "lazy"; i.alt = p.caption || "Job photo"; i.src = p.url; a.appendChild(i); enlarge(a, p.url, p.caption); g.appendChild(a); });
       parts.push(add(el("section", "card"), el("h2", "", "Photos"), el("div", "soft", d.photos.length + " from this job"), g));
     }
     if (!d.reports.length && !d.photos.length) parts.push(add(el("section", "card"), el("p", "soft", "Nothing has been shared for this job yet. Reports appear here once they're finished.")));
