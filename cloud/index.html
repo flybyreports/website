@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Shared job · Flyby Reports</title>
+<style>
+:root{--ink:#1c1b22;--soft:#6b6877;--line:#e6e3ee;--bg:#f7f6fb;--card:#fff;--brand:#5b3fd6;--ok:#16794a;--okbg:#e5f5ec}
+@media (prefers-color-scheme:dark){:root{--ink:#f1eff8;--soft:#a9a5b8;--line:#34313f;--bg:#14131a;--card:#1e1c27;--brand:#a895ff;--ok:#6fd6a2;--okbg:#17352a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px}header{margin-bottom:20px}.co{color:var(--brand);font-weight:600;font-size:14px;letter-spacing:.02em}
+h1{font-size:26px;line-height:1.2;margin:4px 0 4px}h2{font-size:20px;margin:0 0 2px}h3{font-size:16px;margin:18px 0 6px}.soft{color:var(--soft);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--line);color:var(--soft);margin-top:8px}
+.pill.ok{background:var(--okbg);color:var(--ok)}p{margin:8px 0;white-space:pre-wrap}ul{margin:8px 0;padding-left:22px}
+figure{margin:14px 0}figure img,figure video{width:100%;height:auto;border-radius:10px;display:block;background:var(--line)}figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}.grid a{display:block}.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
+a{color:var(--brand)}.btn{display:inline-block;margin-top:12px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;font-size:14px}
+footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
+</style></head>
+<body><main id="page"><p class="soft" id="wait">Loading…</p></main>
+<noscript><main><h1>This page needs JavaScript</h1><p class="soft">Turn JavaScript on in your browser to see the shared job.</p></main></noscript>
+<script>
+// A client link: the code after the # names one shared job. The job is fetched from the Flyby service and drawn here.
+// Everything is put on the page as text, never as HTML, so nothing typed into a report can run as code.
+(function () {
+  var API = "https://flyby-team.boogli.workers.dev";
+  // A copy of this page running on a developer's own machine can be pointed at a test service.
+  if (location.hostname === "localhost" || location.hostname === "127.0.0.1") API = new URLSearchParams(location.search).get("api") || API;
+  var page = document.getElementById("page");
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+  function show() { page.textContent = ""; for (var i = 0; i < arguments.length; i++) if (arguments[i]) page.appendChild(arguments[i]); page.appendChild(el("footer", "", "Shared with Flyby Reports")); }
+  function unavailable() {
+    document.title = "Link not available · Flyby Reports";
+    show(add(el("header"), el("h1", "", "This link isn't available"), el("p", "soft", "It may have been switched off. Ask the company that sent it for a new one.")));
+  }
+  function media(p) {
+    if (!p) return null;
+    var f = el("figure"), m;
+    if (p.video) { m = el("video"); m.controls = true; m.preload = "metadata"; m.src = p.url; f.appendChild(m); }
+    else { m = el("img"); m.loading = "lazy"; m.alt = p.caption || "Job photo"; m.src = p.url; var a = el("a"); a.href = p.url; a.appendChild(m); f.appendChild(a); }
+    if (p.caption) f.appendChild(el("figcaption", "", p.caption));
+    return f;
+  }
+  function report(r) {
+    var c = el("section", "card");
+    add(c, el("h2", "", r.title), el("div", "soft", [r.type, r.date].filter(Boolean).join(" · ")));
+    if (r.signoff) c.appendChild(el("span", "pill ok", "Signed off by " + r.signoff.name + (r.signoff.role ? ", " + r.signoff.role : "") + " on " + r.signoff.date));
+    else if (r.awaitingSignoff) c.appendChild(el("span", "pill", "Waiting for sign-off"));
+    r.sections.forEach(function (s) {
+      if (s.kind === "heading") c.appendChild(el("h3", "", s.text));
+      else if (s.kind === "bullets") { var ul = el("ul"); s.items.forEach(function (i) { ul.appendChild(el("li", "", i)); }); c.appendChild(ul); }
+      else if (s.kind === "photo") { var m = media(s.photo); if (m) c.appendChild(m); }
+      else if (s.text) c.appendChild(el("p", "", s.text));
+    });
+    var pdf = el("a", "btn", "Open the PDF"); pdf.href = r.pdf; c.appendChild(pdf);
+    return c;
+  }
+  function draw(d) {
+    document.title = d.job.name + " · " + d.company;
+    var head = add(el("header"), el("div", "co", d.company), el("h1", "", d.job.name), d.job.address ? el("div", "soft", d.job.address) : null);
+    var parts = [head].concat(d.reports.map(report));
+    if (d.photos.length) {
+      var g = el("div", "grid");
+      d.photos.forEach(function (p) { var a = el("a"), i = el("img"); a.href = p.url; i.loading = "lazy"; i.alt = p.caption || "Job photo"; i.src = p.url; a.appendChild(i); g.appendChild(a); });
+      parts.push(add(el("section", "card"), el("h2", "", "Photos"), el("div", "soft", d.photos.length + " from this job"), g));
+    }
+    if (!d.reports.length && !d.photos.length) parts.push(add(el("section", "card"), el("p", "soft", "Nothing has been shared for this job yet. Reports appear here once they're finished.")));
+    show.apply(null, parts);
+  }
+  var code = (location.hash || "").replace(/^#\/?/, "");
+  if (!/^[a-f0-9]{40}$/.test(code)) return unavailable();
+  fetch(API + "/s/" + code + ".json", { referrerPolicy: "no-referrer" })
+    .then(function (r) { if (!r.ok) throw new Error("gone"); return r.json(); })
+    .then(draw)
+    .catch(function (e) {
+      if (e && e.message === "gone") return unavailable();
+      show(add(el("header"), el("h1", "", "This page couldn't load"), el("p", "soft", "Check your connection and try again.")));
+    });
+  window.addEventListener("hashchange", function () { location.reload(); });
+})();
+</script>
+</body></html>
