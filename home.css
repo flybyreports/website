@@ -85,3 +85,22 @@ footer { max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; font-size: 14p
   .bezel img { transition: opacity .15s ease; }
   .bezel img.swap { opacity: 0; }
 }
+
+/* Contact form */
+.contact { max-width: 1100px; margin: 48px auto 0; padding: 32px 24px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; align-items: start; }
+.contact h2 { font-size: 22px; margin: 0 0 8px; }
+.contact p { margin: 0; color: var(--muted); }
+.contact form { display: grid; gap: 14px; }
+.contact label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+.contact .opt { font-weight: 400; color: var(--muted); }
+.contact input, .contact textarea { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 48px; width: 100%; box-sizing: border-box; }
+.contact textarea { resize: vertical; }
+.contact input:focus-visible, .contact textarea:focus-visible, .contact button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.contact button { justify-self: start; background: var(--brand); color: var(--on-brand); border: 0; border-radius: 999px; padding: 0 26px; min-height: 48px; font-weight: 500; cursor: pointer; }
+.contact button[disabled] { opacity: .6; cursor: default; }
+.contact .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#contact-note { min-height: 1.4em; font-size: 14px; }
+#contact-note.good { color: var(--brand); }
+#contact-note.bad { color: #b3261e; }
+@media (max-width: 760px) { .contact { grid-template-columns: 1fr; gap: 16px; padding: 24px 16px 0; margin-top: 32px; } .contact button { justify-self: stretch; } }
+@media (prefers-color-scheme: dark) { #contact-note.bad { color: #ffb4ab; } }
