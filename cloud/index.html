@@ -19,6 +19,12 @@ a{color:var(--brand)}.btn{display:inline-block;margin-top:12px;padding:9px 14px;
 .view{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:10;cursor:zoom-out}.view img{max-width:100%;max-height:100%;object-fit:contain}
 .view button{position:absolute;top:12px;right:12px;font:600 15px/1 inherit;color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:999px;padding:10px 14px;cursor:pointer}
 footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
+/* A company's own report colour (sent by the service as `look`, only when the company chose one).
+   Words and links use the darkened --look-ink, which is tuned for white, so it is used in light mode only;
+   in dark mode words keep the page's own light purple. Filled areas use the colour itself with the text colour sent for it. */
+:root.look{--brand:var(--look-ink)}
+@media (prefers-color-scheme:dark){:root.look{--brand:#a895ff}}
+.look .btn{background:var(--look-fill);color:var(--look-on-fill);border-color:var(--look-fill)}
 </style></head>
 <body><main id="page"><p class="soft" id="wait">Loading…</p></main>
 <noscript><main><h1>This page needs JavaScript</h1><p class="soft">Turn JavaScript on in your browser to see the shared job.</p></main></noscript>
@@ -83,7 +89,19 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
     var pdf = el("a", "btn", "Open the PDF"); pdf.href = r.pdf; openPdf(pdf, r.pdf); c.appendChild(pdf);
     return c;
   }
+  // The company's report colour, if it chose one. Each value must be exactly six hex digits, and is only ever set as a
+  // CSS variable. Anything else is ignored and the page keeps its own purple.
+  function look(l) {
+    var hex = /^[0-9A-Fa-f]{6}$/;
+    if (!l || typeof l !== "object") return;
+    if (typeof l.ink !== "string" || typeof l.colour !== "string" || typeof l.textOn !== "string") return;
+    if (!hex.test(l.ink) || !hex.test(l.colour) || !hex.test(l.textOn)) return;
+    var s = document.documentElement.style;
+    s.setProperty("--look-ink", "#" + l.ink); s.setProperty("--look-fill", "#" + l.colour); s.setProperty("--look-on-fill", "#" + l.textOn);
+    document.documentElement.classList.add("look");
+  }
   function draw(d) {
+    look(d.look);
     document.title = d.job.name + " · " + d.company;
     var head = add(el("header"), el("div", "co", d.company), el("h1", "", d.job.name), d.job.address ? el("div", "soft", d.job.address) : null);
     var parts = [head].concat(d.reports.map(report));
