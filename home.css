@@ -142,3 +142,19 @@ footer a { text-underline-offset: 3px; }
   .list-label { order: 3; margin: 0; }
   footer { margin-top: 40px; padding-top: 20px; }
 }
+
+/* One 12-column grid for the whole page (11 December 2026): 1072px wide, 32px gutters. Top section 3 + 4 + 5 columns,
+   details 4 + 4 + 4, direction and contact 4 + 8, so every block shares the same left and right edges and the
+   direction/contact text starts on the same line as the second column of details. */
+.more, .vision, .contact, footer { width: min(1072px, 100% - 48px); max-width: none; margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; }
+.more { column-gap: 32px; }
+@media (min-width: 1001px) {
+  .stage { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; }
+  .screens { grid-column: span 3; } .phone { grid-column: span 4; } .pitch { grid-column: span 5; }
+  .vision, .contact { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; }
+  .vision > div:first-child, .contact > div:first-child { grid-column: span 4; }
+  .vision > div:last-child, .contact > form { grid-column: span 8; }
+  .vision p { max-width: none; } .vision .note { max-width: 68ch; }
+  .contact form { max-width: 560px; }
+}
+@media (max-width: 700px) { .more, .vision, .contact, footer { width: calc(100% - 32px); } }
