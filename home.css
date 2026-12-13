@@ -302,11 +302,11 @@ html { scroll-padding-top: 80px; }
 .vote form { grid-column: span 8; }
 .vote fieldset { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.opt { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-height: 52px; cursor: pointer; font-weight: 500; font-size: 15.5px; }
-.opt:has(input:checked) { border-color: var(--brand); background: var(--soft); color: var(--on-soft); }
-.opt input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--brand); flex: none; }
-.opt.other { grid-column: 1 / -1; flex-wrap: wrap; cursor: default; }
-.opt.other input { flex: 1 1 220px; font: inherit; font-weight: 400; color: inherit; background: var(--bg); border: 1px solid #79747E; border-radius: 10px; padding: 10px 12px; min-height: 44px; }
+.vopt { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-height: 52px; cursor: pointer; font-weight: 500; font-size: 15.5px; }
+.vopt:has(input:checked) { border-color: var(--brand); background: var(--soft); color: var(--on-soft); }
+.vopt input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--brand); flex: none; }
+.vopt.other { grid-column: 1 / -1; flex-wrap: wrap; cursor: default; }
+.vopt.other input { flex: 1 1 220px; font: inherit; font-weight: 400; color: inherit; background: var(--bg); border: 1px solid #79747E; border-radius: 10px; padding: 10px 12px; min-height: 44px; }
 .vote-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 16px; }
 .vmail { flex: 1 1 300px; display: grid; gap: 6px; font-size: 15px; font-weight: 500; }
 .vmail .opt-note { font-weight: 400; color: var(--muted); font-size: 13.5px; }
