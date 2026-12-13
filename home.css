@@ -249,6 +249,7 @@ html { scroll-padding-top: 80px; }
   .sample-img { max-width: 340px; justify-self: center; }
   .sample h2, .tour .tour-text h2, .pricing h2 { font-size: 27px; }
   .plans { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .plan .price span { display: block; margin-top: 2px; }
   .cta h2 { font-size: 30px; }
   .tour .tour-text { order: 0; }
 }
