@@ -254,3 +254,27 @@ html { scroll-padding-top: 80px; }
   .tour .tour-text { order: 0; }
 }
 @media (prefers-color-scheme: dark) { .cta { background: #2B2152; } .btn.light { background: #E8DEF8; color: #381E72; } }
+
+/* How it works, questions, smart button (13 December 2026) */
+.how { width: min(1072px, 100% - 48px); margin: 0 auto; padding: 48px 0 24px; }
+.how-head h2, .qa h2 { font-size: 32px; line-height: 1.15; font-weight: 500; margin: 0 0 24px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.steps li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: start; }
+.mini { margin: 0; background: var(--bezel); border-radius: 20px; padding: 5px; box-shadow: 0 10px 28px rgba(29, 27, 32, .16); }
+.mini img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.steps .n { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: var(--on-brand); font-weight: 500; margin-bottom: 8px; }
+.steps h3 { font-size: 20px; font-weight: 500; margin: 0 0 6px; }
+.steps p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.qa { width: min(1072px, 100% - 48px); margin: 0 auto; padding: 48px 0 8px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; }
+.qa > div:first-child { grid-column: span 4; } .qa-list { grid-column: span 8; }
+.qa > div:first-child p { color: var(--muted); margin: 0; }
+.qa details { border-bottom: 1px solid var(--line); }
+.qa details:first-child { border-top: 2px solid var(--fg); }
+.qa summary { cursor: pointer; list-style: none; padding: 16px 36px 16px 0; font-size: 17px; font-weight: 500; position: relative; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 24px; font-weight: 400; color: var(--brand); }
+.qa details[open] summary::after { content: "–"; }
+.qa details p { margin: 0 0 16px; color: var(--muted); }
+.btn.soon { background: var(--soft); color: var(--on-soft); }
+@media (max-width: 1000px) { .steps { grid-template-columns: minmax(0, 1fr); gap: 22px; } .steps li { grid-template-columns: 96px minmax(0, 1fr); } .qa > div:first-child, .qa-list { grid-column: 1 / -1; } .qa { gap: 12px; } }
+@media (max-width: 700px) { .how, .qa { width: calc(100% - 32px); } .how-head h2, .qa h2 { font-size: 27px; } }
