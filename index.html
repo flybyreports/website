@@ -5,7 +5,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
-<link rel="stylesheet" href="home.css?v=4"><link rel="canonical" href="https://flybyreports.com/">
+<link rel="stylesheet" href="home.css?v=5"><link rel="canonical" href="https://flybyreports.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Flyby Reports">
 <meta property="og:title" content="Flyby Reports: job site photos and reports">
@@ -16,11 +16,113 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Flyby Reports", "applicationCategory": "BusinessApplication", "operatingSystem": "Android", "description": "Walk the site, talk, and send a clean PDF report. Your team's photos and reports stay in one company account.", "url": "https://flybyreports.com/", "image": "https://flybyreports.com/share.jpg", "downloadUrl": "https://play.google.com/store/apps/details?id=com.flybyreports.app", "publisher": {"@type": "Organization", "name": "Flyby Reports", "url": "https://flybyreports.com/"}}</script>
 </head>
 <body>
-<main class="stage">
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="mark.svg" alt="">Flyby Reports</a>
+    <nav class="nav" aria-label="Main"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="help.html">Help</a><a href="#contact">Contact</a></nav>
+    <a class="btn primary sm" href="#download">Get the app</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+<div class="pitch">
+  <p class="eyebrow">For contractors and inspectors</p>
+  <h1>Job site photos and reports, shared with your team</h1>
+  <p>Walk the site and say what you see. Flyby Reports files your photos by job, drafts the report from your own words, and sends a clean PDF to your client.</p>
+  <p class="own">Your words. Your facts. Your report.</p>
+  <p>Everything is saved to your company's account, so your team sees the same jobs and nothing is lost with a phone.</p>
+
+  <div class="facts">
+    <div><b>14 days</b><span>free to try</span></div>
+    <div><b>Unlimited</b><span>reports on every plan</span></div>
+    <div><b>$9.99</b><span>a month to start</span></div>
+    <div><b>Free</b><span>view-only teammates</span></div>
+  </div>
+
+  <div class="get" id="download">
+    <!-- Until Apple approves the app this is not a link (the store page does not exist yet). On approval, put back:
+         <a class="btn primary" href="https://apps.apple.com/app/id6835507781">Download for iPhone</a> -->
+    <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get it on Google Play</a>
+    <p class="soon-note">iPhone app coming soon.</p>
+  </div>
+</div>
+  <figure class="phone hero-phone">
+    <div class="bezel"><img src="shots/home.jpg" width="690" height="1500" alt="Flyby Reports on an iPhone: the Home screen"></div>
+  </figure>
+</section>
+
+<section class="built" aria-label="Built for">
+  <p>Built for</p>
+  <ul><li>Roof inspections</li><li>Storm damage</li><li>Insurance documentation</li><li>Remodel progress</li><li>Ten report types in all</li></ul>
+</section>
+
+
+<div class="more">
+  <section>
+    <h2>Your first job and report are free</h2>
+    <p>Make one complete report, PDF included, before you choose a plan. No demo to book. No sales call.</p>
+  </section>
+  <section>
+    <h2>No signal? Keep working</h2>
+    <p>Photos, video and reports are saved on your phone and upload by themselves when you're back online.</p>
+  </section>
+  <section>
+    <h2>Everything is managed in the app</h2>
+    <p>Sign in with your email, invite your team and choose your plan there. There's nothing to set up on the web.</p>
+  </section>
+  <section>
+    <h2>Work photos stay with the work</h2>
+    <p>Photos and video go into the job, not into anyone's personal camera roll. Remove someone from the team and the company's work leaves their phone.</p>
+  </section>
+  <section>
+    <h2>Google Drive copy (optional)</h2>
+    <p>If you connect Google Drive, Flyby Reports copies your photos, videos, report PDFs and scanned documents to a "Flyby Reports" folder in your own Drive. The app can only see the files it created there. It cannot read anything else in your Drive.</p>
+  </section>
+  <section>
+    <h2>Connect your other tools</h2>
+    <p>Have every finished report emailed to your office automatically, PDF attached. Nothing for the office to learn.</p>
+    <p>Use a CRM? <a href="mailto:flybyreports@gmail.com?subject=Connect%20my%20CRM%20to%20Flyby%20Reports">Tell us which one</a> and we'll connect it. Zapier and an <a href="api.html">API</a> are included too.</p>
+  </section>
+</div>
+
+
+<section class="sample" aria-labelledby="sample-h">
+  <div class="sample-in">
+    <div class="sample-text">
+      <p class="eyebrow">What your client gets</p>
+      <h2 id="sample-h">A report that looks like your company</h2>
+      <p>Your logo and your color across the top. Every photo shown whole, never cropped, with the time and place it was taken and whether it was at the job address.</p>
+      <p>Send it as a PDF, a view-only link your client opens in any browser, or an editable copy for Word, Google Docs or Pages.</p>
+      <p><a class="btn primary" href="sample-report.pdf">See a sample report (PDF)</a></p>
+      <p class="small">Sample report with made-up job details.</p>
+    </div>
+    <a class="sample-img" href="sample-report.pdf" aria-label="Open the sample report"><img src="sample-report.jpg" width="1100" height="1424" alt="First page of a sample Flyby roof inspection report: purple header, job details, summary, key observations and a photo with its time and place" loading="lazy"></a>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="features-head">
+  <p class="eyebrow">In the app</p>
+  <h2>More than photos and a PDF</h2>
+  </div>
+  <div class="features-grid">
+    <div><h3>Send it your client&#39;s way</h3><p>Email the PDF, share a link your client opens as a view-only page, print it, or export an editable copy for Word, Google Docs or Pages.</p></div>
+    <div><h3>Sign-off on the spot</h3><p>Your client or manager signs on your phone, or you ask them by text or email. The signature, name, time and place print on the report, and a signed report is locked.</p></div>
+    <div><h3>Reports that look like your company</h3><p>Add your logo, choose from three report styles and add a cover page if you want one.</p></div>
+    <div><h3>Photos with the facts attached</h3><p>Each photo keeps its time, place, the direction you faced and whether it was taken at the job address, printed with the photo. A map shows where on site each one was taken.</p></div>
+    <div><h3>Video, markup, before and after</h3><p>Shoot video as well as photos, draw on a photo to point something out, and pair before and after shots.</p></div>
+    <div><h3>Don&#39;t feel like talking?</h3><p>Build a report from a checklist or quick questions, by typing, or straight from the job&#39;s photos. Ten report types, including roof inspection, storm damage, insurance documentation and remodel progress.</p></div>
+    <div><h3>Scan the paperwork</h3><p>Contracts, change orders, permits, insurance, receipts and warranties, scanned and kept with the job.</p></div>
+    <div><h3>Notes your client never sees</h3><p>Comment on any part of a report, mention a teammate, and turn a comment into a to-do you send by text or email.</p></div>
+    <div><h3>Returning customers</h3><p>Pick an earlier client instead of retyping their details, and call or text them from the job.</p></div>
+  </div>
+</section>
+
+<section class="stage tour" id="tour" aria-labelledby="tour-h">
 
 <nav class="screens" aria-label="App screens">
-  <a class="brand" href="index.html"><img src="mark.svg" alt="">Flyby Reports</a>
-  <p class="list-label">See the app</p>
+  <p class="list-label">Screens</p>
   <div class="list" id="screens">
     <h2>Start</h2>
     <button type="button" data-shot="home" data-note="Start a photo, a scan or a report from Home." aria-pressed="true">Home</button>
@@ -47,74 +149,28 @@
   <figcaption id="note" aria-live="polite">Start a photo, a scan or a report from Home.</figcaption>
 </figure>
 
-<div class="pitch">
-  <p class="eyebrow">For contractors and inspectors</p>
-  <h1>Job site photos and reports, shared with your team</h1>
-  <p>Walk the site and say what you see. Flyby Reports files your photos by job, drafts the report from your own words, and sends a clean PDF to your client.</p>
-  <p class="own">Your words. Your facts. Your report.</p>
-  <p>Everything is saved to your company's account, so your team sees the same jobs and nothing is lost with a phone.</p>
-
-  <div class="facts">
-    <div><b>14 days</b><span>free to try</span></div>
-    <div><b>Unlimited</b><span>reports on every plan</span></div>
-    <div><b>$9.99</b><span>a month to start</span></div>
-    <div><b>Free</b><span>view-only teammates</span></div>
-  </div>
-
-  <div class="get" id="download">
-    <!-- Until Apple approves the app this is not a link (the store page does not exist yet). On approval, put back:
-         <a class="btn primary" href="https://apps.apple.com/app/id6835507781">Download for iPhone</a> -->
-    <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get it on Google Play</a>
-    <p class="soon-note">iPhone app coming soon.</p>
-  </div>
+<div class="tour-text">
+  <p class="eyebrow">Take a tour</p>
+  <h2 id="tour-h">See every screen</h2>
+  <p>Pick a screen from the list, or tap the phone to move to the next one.</p>
+  <p><a class="btn ghost" href="help.html">How it works, step by step</a></p>
 </div>
+</section>
 
-</main>
-
-<div class="more">
-  <section>
-    <h2>Your first job and report are free</h2>
-    <p>Make one complete report, PDF included, before you choose a plan. No demo to book. No sales call.</p>
-  </section>
-  <section>
-    <h2>No signal? Keep working</h2>
-    <p>Photos, video and reports are saved on your phone and upload by themselves when you're back online.</p>
-  </section>
-  <section>
-    <h2>Everything is managed in the app</h2>
-    <p>Sign in with your email, invite your team and choose your plan there. There's nothing to set up on the web.</p>
-  </section>
-  <section>
-    <h2>Work photos stay with the work</h2>
-    <p>Photos and video go into the job, not into anyone's personal camera roll. Remove someone from the team and the company's work leaves their phone.</p>
-  </section>
-  <section>
-    <h2>Google Drive copy (optional)</h2>
-    <p>If you connect Google Drive, Flyby Reports copies your photos, videos, report PDFs and scanned documents to a "Flyby Reports" folder in your own Drive. The app can only see the files it created there. It cannot read anything else in your Drive.</p>
-  </section>
-  <section>
-    <h2>Connect your other tools</h2>
-    <p>Have every finished report emailed to your office automatically, PDF attached. Nothing for the office to learn.</p>
-    <p>Use a CRM like JobNimbus or AccuLynx? <a href="mailto:flybyreports@gmail.com?subject=Connect%20my%20CRM%20to%20Flyby%20Reports">Tell us which one</a> and we'll connect it. Zapier and an <a href="api.html">API</a> are included too.</p>
-  </section>
-</div>
-
-<section class="features" id="features">
-  <div class="features-head">
-  <p class="eyebrow">In the app</p>
-  <h2>More than photos and a PDF</h2>
+<section class="pricing" id="pricing" aria-labelledby="pricing-h">
+  <div class="pricing-head">
+    <p class="eyebrow">Pricing</p>
+    <h2 id="pricing-h">One plan covers your whole company</h2>
+    <p>Your first job and first complete report are free, PDF included. Every plan has unlimited reports and a 14-day free trial. View-only teammates are always free.</p>
   </div>
-  <div class="features-grid">
-    <div><h3>Send it your client&#39;s way</h3><p>Email the PDF, share a link your client opens as a view-only page, print it, or export an editable copy for Word, Google Docs or Pages.</p></div>
-    <div><h3>Sign-off on the spot</h3><p>Your client or manager signs on your phone, or you ask them by text or email. The signature, name, time and place print on the report, and a signed report is locked.</p></div>
-    <div><h3>Reports that look like your company</h3><p>Add your logo, choose from three report styles and add a cover page if you want one.</p></div>
-    <div><h3>Photos with the facts attached</h3><p>Each photo keeps its time, place, the direction you faced and whether it was taken at the job address, printed with the photo. A map shows where on site each one was taken.</p></div>
-    <div><h3>Video, markup, before and after</h3><p>Shoot video as well as photos, draw on a photo to point something out, and pair before and after shots.</p></div>
-    <div><h3>Don&#39;t feel like talking?</h3><p>Build a report from a checklist or quick questions, by typing, or straight from the job&#39;s photos. Ten report types, including roof inspection, storm damage, insurance documentation and remodel progress.</p></div>
-    <div><h3>Scan the paperwork</h3><p>Contracts, change orders, permits, insurance, receipts and warranties, scanned and kept with the job.</p></div>
-    <div><h3>Notes your client never sees</h3><p>Comment on any part of a report, mention a teammate, and turn a comment into a to-do you send by text or email.</p></div>
-    <div><h3>Returning customers</h3><p>Pick an earlier client instead of retyping their details, and call or text them from the job.</p></div>
+  <div class="plans">
+    <div class="plan"><h3>Solo</h3><p class="price">$9.99<span> a month</span></p><p>1 admin or editor</p></div>
+    <div class="plan"><h3>Solo, yearly</h3><p class="price">$79.99<span> a year</span></p><p>1 admin or editor</p></div>
+    <div class="plan pop"><h3>Team</h3><p class="price">$24.99<span> a month</span></p><p>Up to 3 admins or editors</p></div>
+    <div class="plan"><h3>Business</h3><p class="price">$49.99<span> a month</span></p><p>Up to 10 admins or editors</p></div>
+    <div class="plan"><h3>Business 20</h3><p class="price">$99.99<span> a month</span></p><p>Up to 20 admins or editors</p></div>
   </div>
+  <p class="small">Choose and change your plan in the app. Billed by your app store, which shows the exact price where you are. Cancel anytime in your store's subscription settings.</p>
 </section>
 
 <section class="vision" id="direction">
@@ -129,6 +185,14 @@
   <p>By owning our core reporting technology, we're working toward greater privacy, reliability, factual integrity and offline reporting capabilities.</p>
   <p class="own">Your work. Your words. Your facts.</p>
   <p class="note">This is our technology direction, not a list of what the app does today. Today, Flyby Reports drafts each report from your own words, and you read it before it goes to your client.</p>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="cta-h">
+  <div class="cta-in">
+    <h2 id="cta-h">Do the work. Not the paperwork.</h2>
+    <p>Walk. Talk. Report. Your first report is free.</p>
+    <div class="cta-get"><a class="btn light" href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get it on Google Play</a><span>iPhone app coming soon.</span></div>
   </div>
 </section>
 
@@ -147,9 +211,10 @@
     <p id="contact-note" role="status" aria-live="polite"></p>
   </form>
 </section>
+</main>
 
 <footer>
-  <div><span>© 2026 Flyby Reports</span><span>Patent pending</span><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="api.html">API</a></div>
+  <div><span>© 2026 Flyby Reports</span><span>Patent pending</span><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="api.html">API</a></div>
   <div><a href="mailto:flybyreports@gmail.com">flybyreports@gmail.com</a></div>
   <div>
   <a href="https://www.facebook.com/flybyreports" rel="noopener">Facebook</a>
