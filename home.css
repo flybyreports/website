@@ -324,3 +324,4 @@ html { scroll-padding-top: 80px; }
 .vision .note { max-width: none !important; }
 
 .vote[hidden] { display: none !important; }
+.vision p b { color: var(--fg); font-weight: 500; }
