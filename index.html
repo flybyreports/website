@@ -1,12 +1,12 @@
 <!doctype html>
-<!-- updated 2026-12-13 -->
+<!-- updated 2026-12-13b -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flyby Reports: job site photos and reports</title>
 <meta name="description" content="Walk the site, talk, and send a clean PDF report. Your team's photos and reports stay in one company account. Get it on Google Play. iPhone app coming soon.">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
-<link rel="stylesheet" href="home.css?v=8"><link rel="canonical" href="https://flybyreports.com/">
+<link rel="stylesheet" href="home.css?v=9"><link rel="canonical" href="https://flybyreports.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Flyby Reports">
 <meta property="og:title" content="Flyby Reports: job site photos and reports">
@@ -94,7 +94,7 @@
   <section>
     <h2>Connect your other tools</h2>
     <p>Have every finished report emailed to your office automatically, PDF attached. Nothing for the office to learn.</p>
-    <p>Use a CRM? <a href="mailto:flybyreports@gmail.com?subject=Connect%20my%20CRM%20to%20Flyby%20Reports">Tell us which one</a> and we'll connect it. Zapier and an <a href="api.html">API</a> are included too.</p>
+    <p>Use a CRM? <a href="#contact" data-prefill="I'd like Flyby connected to my CRM. The one I use is: ">Tell us which one</a> and we'll connect it. Zapier and an <a href="api.html">API</a> are included too.</p>
   </section>
 </div>
 
@@ -198,6 +198,32 @@
   <p class="own">Your work. Your words. Your facts.</p>
   <p class="note">This is our technology direction, not a list of what the app does today. Today, Flyby Reports drafts each report from your own words, and you read it before it goes to your client.</p>
   </div>
+</section>
+
+<section class="vote" id="next" aria-labelledby="vote-h" hidden>
+  <div class="vote-head">
+    <p class="eyebrow">What's next</p>
+    <h2 id="vote-h">Help decide what Flyby does next</h2>
+    <p>These aren't in the app yet. Pick the ones that would make Flyby more useful to you. The most-wanted move up our list.</p>
+  </div>
+  <form id="vote-form" novalidate>
+    <fieldset>
+      <legend class="sr">Features you'd like</legend>
+      <label class="opt"><input type="checkbox" name="f" value="Send invoices"><span>Send invoices</span></label>
+      <label class="opt"><input type="checkbox" name="f" value="Take card payments from clients"><span>Take card payments from clients</span></label>
+      <label class="opt"><input type="checkbox" name="f" value="Estimates and quotes"><span>Estimates and quotes</span></label>
+      <label class="opt"><input type="checkbox" name="f" value="Schedule jobs and assign visits to your crew"><span>Schedule jobs and assign visits to your crew</span></label>
+      <label class="opt"><input type="checkbox" name="f" value="Client approval right on the report link"><span>Client approval right on the report link</span></label>
+      <label class="opt"><input type="checkbox" name="f" value="Use Flyby on a computer (web app)"><span>Use Flyby on a computer (web app)</span></label>
+      <label class="opt other"><span>Something else</span><input name="other" maxlength="300" placeholder="Tell us in a few words"></label>
+    </fieldset>
+    <div class="vote-row">
+      <label class="vmail">Email <span class="opt-note">(optional: we'll tell you when it's ready, nothing else)</span><input name="email" type="email" autocomplete="email" maxlength="200"></label>
+      <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+      <button type="submit">Send my vote</button>
+    </div>
+    <p id="vote-note" role="status" aria-live="polite"></p>
+  </form>
 </section>
 
 <section class="qa" id="questions" aria-labelledby="qa-h">
@@ -317,6 +343,27 @@
 </dialog>
 <script>
 (function () {
+  var form = document.getElementById('vote-form'), note = document.getElementById('vote-note');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var picks = Array.prototype.slice.call(form.querySelectorAll('input[name="f"]:checked')).map(function (x) { return x.value; });
+    var other = form.elements.other.value.trim(), email = form.elements.email.value.trim();
+    if (!picks.length && !other) { note.className = 'bad'; note.textContent = 'Pick at least one, or tell us something else.'; return; }
+    if (email && !/^\S+@\S+\.\S+$/.test(email)) { note.className = 'bad'; note.textContent = 'That email doesn\'t look right. You can also leave it empty.'; form.elements.email.focus(); return; }
+    var button = form.querySelector('button'); button.disabled = true; note.className = ''; note.textContent = 'Sending…';
+    var body = { name: 'Feature vote', email: email, company: '', kind: 'vote', website: form.elements.website.value,
+      message: 'Feature vote: ' + (picks.join('; ') || '(none ticked)') + (other ? ' | Other: ' + other : '') + (email ? ' | Wants a note when ready' : '') };
+    fetch('https://flyby-team.boogli.workers.dev/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || ''); }); })
+      .then(function () { form.reset(); note.className = 'good'; note.textContent = 'Thanks! We read every vote.'; })
+      .catch(function () { note.className = 'bad'; note.textContent = 'That didn\'t send. Please try again, or email flybyreports@gmail.com.'; })
+      .then(function () { button.disabled = false; });
+  });
+})();
+</script>
+<script>
+(function () {
   // Top-bar button: Android phones go straight to Google Play; iPhones and iPads are told it's coming soon.
   // When Apple approves the app, send iPhones to https://apps.apple.com/app/id6835507781 instead.
   var b = document.getElementById('getapp'); if (!b) return;
@@ -329,6 +376,17 @@
   b.addEventListener('click', function (e) { e.preventDefault(); d.showModal(); });
   document.getElementById('getdlg-x').addEventListener('click', function () { d.close(); });
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+})();
+</script>
+<script>
+(function () {
+  // Links with data-prefill jump to the contact form and start the message for the visitor.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-prefill]'); if (!a) return;
+    var f = document.getElementById('contact-form'); if (!f) return;
+    var m = f.elements.message; if (!m.value.trim()) m.value = a.getAttribute('data-prefill');
+    setTimeout(function () { m.focus(); m.setSelectionRange(m.value.length, m.value.length); }, 400);
+  });
 })();
 </script>
 </body></html>
