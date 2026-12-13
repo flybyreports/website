@@ -322,3 +322,5 @@ html { scroll-padding-top: 80px; }
 
 /* Direction note: same width as the paragraphs above it */
 .vision .note { max-width: none !important; }
+
+.vote[hidden] { display: none !important; }
