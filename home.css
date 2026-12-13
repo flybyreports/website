@@ -319,3 +319,6 @@ html { scroll-padding-top: 80px; }
 @media (max-width: 1000px) { .vote-head, .vote form { grid-column: 1 / -1; } .vote { gap: 16px; } }
 @media (max-width: 700px) { .vote { width: calc(100% - 32px); } .vote fieldset { grid-template-columns: 1fr; } .vote-head h2 { font-size: 27px; } }
 @media (prefers-color-scheme: dark) { #vote-note.bad { color: #ffb4ab; } }
+
+/* Direction note: same width as the paragraphs above it */
+.vision .note { max-width: none !important; }
