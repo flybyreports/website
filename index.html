@@ -5,7 +5,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
-<link rel="stylesheet" href="home.css?v=7"><link rel="canonical" href="https://flybyreports.com/">
+<link rel="stylesheet" href="home.css?v=8"><link rel="canonical" href="https://flybyreports.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Flyby Reports">
 <meta property="og:title" content="Flyby Reports: job site photos and reports">
@@ -295,6 +295,25 @@
   });
 })();
 </script>
+<dialog class="getdlg" id="getdlg" aria-labelledby="getdlg-h">
+  <button type="button" class="x" id="getdlg-x" aria-label="Close">&times;</button>
+  <img src="mark.svg" alt="" class="dlg-mark">
+  <h2 id="getdlg-h">Get Flyby Reports</h2>
+  <p>Free to try: your first job and report are free.</p>
+  <div class="dlg-stores">
+    <div class="dlg-store">
+      <h3>Android</h3>
+      <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get it on Google Play</a>
+      <img src="qr-google-play.png" width="140" height="140" alt="QR code for Flyby Reports on Google Play" class="qr">
+      <p class="small">Scan with your Android phone's camera.</p>
+    </div>
+    <div class="dlg-store">
+      <h3>iPhone and iPad</h3>
+      <p class="soon-box">Coming soon to the App Store.</p>
+      <!-- On Apple approval: <a class="btn primary" href="https://apps.apple.com/app/id6835507781">Download on the App Store</a> -->
+    </div>
+  </div>
+</dialog>
 <script>
 (function () {
   // Top-bar button: Android phones go straight to Google Play; iPhones and iPads are told it's coming soon.
@@ -302,8 +321,13 @@
   var b = document.getElementById('getapp'); if (!b) return;
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (/Android/i.test(ua)) { b.href = 'https://play.google.com/store/apps/details?id=com.flybyreports.app'; b.textContent = 'Get it on Google Play'; }
-  else if (ios) { b.textContent = 'iPhone: coming soon'; b.classList.add('soon'); }
+  if (/Android/i.test(ua)) { b.href = 'https://play.google.com/store/apps/details?id=com.flybyreports.app'; b.textContent = 'Get it on Google Play'; return; }
+  // Everyone else (computers, iPhones, iPads): open the Get the app panel.
+  var d = document.getElementById('getdlg');
+  if (!d || typeof d.showModal !== 'function') return;
+  b.addEventListener('click', function (e) { e.preventDefault(); d.showModal(); });
+  document.getElementById('getdlg-x').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
 })();
 </script>
 </body></html>

@@ -278,3 +278,18 @@ html { scroll-padding-top: 80px; }
 .btn.soon { background: var(--soft); color: var(--on-soft); }
 @media (max-width: 1000px) { .steps { grid-template-columns: minmax(0, 1fr); gap: 22px; } .steps li { grid-template-columns: 96px minmax(0, 1fr); } .qa > div:first-child, .qa-list { grid-column: 1 / -1; } .qa { gap: 12px; } }
 @media (max-width: 700px) { .how, .qa { width: calc(100% - 32px); } .how-head h2, .qa h2 { font-size: 27px; } }
+
+/* Get the app panel (13 December 2026) */
+.getdlg { border: 0; border-radius: 24px; padding: 32px 28px 26px; width: min(560px, calc(100% - 32px)); background: var(--bg); color: var(--fg); box-shadow: 0 30px 80px rgba(0, 0, 0, .3); text-align: center; }
+.getdlg::backdrop { background: rgba(29, 27, 32, .55); }
+.getdlg .x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--card); font-size: 24px; line-height: 1; cursor: pointer; color: var(--fg); }
+.dlg-mark { width: 40px; height: 40px; }
+.getdlg h2 { font-size: 26px; font-weight: 500; margin: 8px 0 6px; }
+.getdlg > p { color: var(--muted); margin: 0 0 20px; }
+.dlg-stores { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: center; }
+.dlg-store { background: var(--card); border-radius: 18px; padding: 18px 16px; display: grid; gap: 12px; justify-items: center; align-content: start; }
+.dlg-store h3 { font-size: 15px; font-weight: 500; margin: 0; color: var(--muted); }
+.dlg-store .btn { width: 100%; }
+.qr { width: 140px; height: 140px; border-radius: 10px; background: #fff; padding: 8px; box-sizing: content-box; }
+.soon-box { margin: 0; padding: 14px 12px; border-radius: 14px; background: var(--soft); color: var(--on-soft); font-weight: 500; width: 100%; }
+@media (max-width: 520px) { .dlg-stores { grid-template-columns: 1fr; } .qr { display: none; } .qr + .small { display: none; } }
