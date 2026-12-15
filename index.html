@@ -56,7 +56,7 @@
 
 <section class="built" aria-label="Built for">
   <p>Built for</p>
-  <ul><li>Roof inspections</li><li>Storm damage</li><li>Insurance documentation</li><li>Remodel progress</li><li>Ten report types in all</li></ul>
+  <ul><li>Roof inspections</li><li>Storm damage</li><li>Insurance documentation</li><li>Remodel progress</li><li>Twelve report types in all</li></ul>
 </section>
 
 
@@ -124,7 +124,7 @@
     <div><h3>Reports that look like your company</h3><p>Add your logo, choose from three report styles and add a cover page if you want one.</p></div>
     <div><h3>Photos with the facts attached</h3><p>Each photo keeps its time, place, the direction you faced and whether it was taken at the job address, printed with the photo. A map shows where on site each one was taken.</p></div>
     <div><h3>Video, markup, before and after</h3><p>Shoot video as well as photos, draw on a photo to point something out, and pair before and after shots.</p></div>
-    <div><h3>Don&#39;t feel like talking?</h3><p>Build a report from a checklist or quick questions, by typing, or straight from the job&#39;s photos. Ten report types, including roof inspection, storm damage, insurance documentation and remodel progress.</p></div>
+    <div><h3>Don&#39;t feel like talking?</h3><p>Build a report from a checklist or quick questions, by typing, or straight from the job&#39;s photos. Twelve report types, including roof inspection, storm damage, insurance documentation and remodel progress.</p></div>
     <div><h3>Scan the paperwork</h3><p>Contracts, change orders, permits, insurance, receipts and warranties, scanned and kept with the job.</p></div>
     <div><h3>Notes your client never sees</h3><p>Comment on any part of a report, mention a teammate, and turn a comment into a to-do you send by text or email.</p></div>
     <div><h3>Returning customers</h3><p>Pick an earlier client instead of retyping their details, and call or text them from the job.</p></div>
@@ -355,9 +355,9 @@
     var body = { name: 'Feature vote', email: email, company: '', kind: 'vote', website: form.elements.website.value,
       message: 'Feature vote: ' + (picks.join('; ') || '(none ticked)') + (other ? ' | Other: ' + other : '') + (email ? ' | Wants a note when ready' : '') };
     fetch('https://flyby-team.boogli.workers.dev/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || ''); }); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || ''); }); })
       .then(function () { form.reset(); note.className = 'good'; note.textContent = 'Thanks! We read every vote.'; })
-      .catch(function () { note.className = 'bad'; note.textContent = 'That didn\'t send. Please try again, or email flybyreports@gmail.com.'; })
+      .catch(function (err) { note.className = 'bad'; note.textContent = (err && err.message) || 'That didn\'t send. Please try again, or email flybyreports@gmail.com.'; })
       .then(function () { button.disabled = false; });
   });
 })();
