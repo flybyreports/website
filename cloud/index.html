@@ -18,6 +18,15 @@ figure{margin:14px 0}figure img,figure video{width:100%;height:auto;border-radiu
 a{color:var(--brand)}.btn{display:inline-block;margin-top:12px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;font-size:14px}
 .view{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:10;cursor:zoom-out}.view img{max-width:100%;max-height:100%;object-fit:contain}
 .view button{position:absolute;top:12px;right:12px;font:600 15px/1 inherit;color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:999px;padding:10px 14px;cursor:pointer}
+/* Client approval: only drawn when the service says the company asked. Body size, h3 for the heading, the page's own colors. */
+.approve{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.approve h3{margin:0 0 4px}.approve p{margin:6px 0}
+.approve label{display:block;font-weight:600;margin:14px 0 6px}
+.approve input{display:block;width:100%;max-width:420px;min-height:48px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:10px}
+.approve button{display:block;width:100%;max-width:420px;min-height:48px;margin-top:14px;padding:10px 18px;font:inherit;font-weight:600;color:var(--card);background:var(--brand);border:0;border-radius:10px;cursor:pointer}
+.approve button:disabled{opacity:.6;cursor:progress}
+.approve input:focus-visible,.approve button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.err{color:var(--ink);font-weight:600;border-left:4px solid var(--ink);padding-left:10px}
+.done{margin:0;padding:12px 14px;border-radius:10px;background:var(--okbg);color:var(--ok);font-weight:600}.done.old{background:var(--line);color:var(--ink)}.done span{display:block;font-weight:400;margin-top:4px}.done[tabindex]:focus{outline:none}
 footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
 /* A company's own report colour (sent by the service as `look`, only when the company chose one).
    Words and links use the darkened --look-ink, which is tuned for white, so it is used in light mode only;
@@ -86,8 +95,68 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
       else if (s.kind === "photo") { var m = media(s.photo); if (m) c.appendChild(m); }
       else if (s.text) c.appendChild(el("p", "", s.text));
     });
-    var pdf = el("a", "btn", "Open the PDF"); pdf.href = r.pdf; openPdf(pdf, r.pdf); c.appendChild(pdf);
+    // A draft shown for approval has no PDF yet.
+    if (r.pdf) { var pdf = el("a", "btn", "Open the PDF"); pdf.href = r.pdf; openPdf(pdf, r.pdf); c.appendChild(pdf); }
     return c;
+  }
+  // ---- Client approval ----
+  // Only when the service sends `approval` (the company asked on this link). Without it the page is exactly as before.
+  // The name the client types is only ever set as text. The form only ever posts back to the Flyby service itself.
+  function when(ms) {
+    var t = new Date(Number(ms));
+    return isNaN(t) ? "" : t.toLocaleString("en-US", { year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+  function approvedBox(a, gone) {
+    var box = el("p", "done", "Approved by " + (a.name || "") + " on " + when(a.at)); box.setAttribute("role", "status");
+    if (a.state === "approved_earlier_version") {
+      box.className = "done old";
+      box.appendChild(el("span", "", "This approval was for an earlier version of this report. " + (gone ? "That report is no longer shown on this page." : "The report has changed since then.")));
+    }
+    return box;
+  }
+  function approvalArea(a, note, gone) {
+    var area = el("div", "approve"); area.id = "approval";
+    if (a.state === "approved" || a.state === "approved_earlier_version") return add(area, approvedBox(a, gone));
+    if (a.state !== "asked") return null;
+    var title = el("h3", "", "Approve this report"); title.id = "approve-title";
+    var earlier = a.earlier && a.earlier.name ? el("p", "", a.earlier.name + " approved an earlier version of this report on " + when(a.earlier.at) + ". It has changed since then.") : null;
+    var means = el("p", "", a.means || "Approving tells the company that sent this link you have read this report and accept it."); means.id = "approve-means";
+    var err = el("p", "err"); err.id = "approve-error"; err.setAttribute("role", "alert"); err.hidden = true;
+    var form = el("form"); form.noValidate = true; form.setAttribute("aria-labelledby", "approve-title");
+    var label = el("label", "", "Your full name"); label.htmlFor = "approve-name";
+    var input = el("input"); input.type = "text"; input.id = "approve-name"; input.name = "name"; input.required = true; input.maxLength = 80;
+    input.autocomplete = "name"; input.setAttribute("autocapitalize", "words"); input.spellcheck = false; input.setAttribute("aria-describedby", "approve-means");
+    var button = el("button", "", "Approve"); button.type = "submit";
+    add(form, label, input, button);
+    add(area, title, earlier, means, err, form);
+    function problem(text, onField) {
+      err.textContent = text; err.hidden = false;
+      if (onField) { input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", "approve-error approve-means"); input.focus(); }
+    }
+    function clear() { err.hidden = true; err.textContent = ""; input.removeAttribute("aria-invalid"); input.setAttribute("aria-describedby", "approve-means"); }
+    if (note && note.error) problem(note.error, false);
+    input.addEventListener("input", function () { if (input.getAttribute("aria-invalid")) clear(); });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (button.disabled) return;
+      var name = input.value.trim();
+      if (!name) return problem("Enter your name to approve this report.", true);
+      if (typeof a.approveUrl !== "string" || a.approveUrl.indexOf(API + "/") !== 0) return problem("Approving isn't available on this link right now.", false);
+      clear(); button.disabled = true; form.setAttribute("aria-busy", "true");
+      fetch(a.approveUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, version: a.version }), referrerPolicy: "no-referrer" })
+        .then(function (r) {
+          if (r.status === 404) return unavailable();
+          return r.json().catch(function () { return {}; }).then(function (b) {
+            var text = b && typeof b.error === "string" && b.error ? b.error : "Something went wrong. Try again.";
+            if (r.ok && b && b.approval) { var done = approvalArea(b.approval); if (done) { area.replaceWith(done); done.firstChild.setAttribute("tabindex", "-1"); done.firstChild.focus(); } return; }
+            if (r.status === 409 && b && b.code === "report_changed") return load({ error: text });
+            button.disabled = false; form.removeAttribute("aria-busy");
+            problem(text, r.status === 400);
+          });
+        })
+        .catch(function () { button.disabled = false; form.removeAttribute("aria-busy"); problem("Couldn't reach Flyby Reports. Check your connection and try again.", false); });
+    });
+    return area;
   }
   // The company's report colour, if it chose one. Each value must be exactly six hex digits, and is only ever set as a
   // CSS variable. Anything else is ignored and the page keeps its own purple.
@@ -100,11 +169,20 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
     s.setProperty("--look-ink", "#" + l.ink); s.setProperty("--look-fill", "#" + l.colour); s.setProperty("--look-on-fill", "#" + l.textOn);
     document.documentElement.classList.add("look");
   }
-  function draw(d) {
+  function draw(d, note) {
     look(d.look);
     document.title = d.job.name + " · " + d.company;
     var head = add(el("header"), el("div", "co", d.company), el("h1", "", d.job.name), d.job.address ? el("div", "soft", d.job.address) : null);
-    var parts = [head].concat(d.reports.map(report));
+    var a = d.approval && typeof d.approval === "object" && d.approval.asked ? d.approval : null, placed = false;
+    var parts = [head].concat(d.reports.map(function (r, i) {
+      var c = report(r);
+      if (a && a.report === i) { var area = approvalArea(a, note); if (area) { c.appendChild(area); placed = area.querySelector("form") !== null; } }
+      return c;
+    }));
+    // Approved, but that report is no longer on the link.
+    if (a && a.at && (a.report == null || !d.reports[a.report])) { var gone = approvalArea(a, null, true); if (gone) parts.push(add(el("section", "card"), gone)); }
+    // A message from approving that has no form to sit beside (the report changed and there is nothing to approve now).
+    if (note && note.error && !placed) { var e = el("p", "err", note.error); e.setAttribute("role", "alert"); head.appendChild(e); }
     if (d.photos.length) {
       var g = el("div", "grid");
       d.photos.forEach(function (p) { var a = el("a"), i = el("img"); a.href = p.url; i.loading = "lazy"; i.alt = p.caption || "Job photo"; i.src = p.url; a.appendChild(i); enlarge(a, p.url, p.caption); g.appendChild(a); });
@@ -115,13 +193,16 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
   }
   var code = (location.hash || "").replace(/^#\/?/, "");
   if (!/^[a-f0-9]{40}$/.test(code)) return unavailable();
-  fetch(API + "/s/" + code + ".json", { referrerPolicy: "no-referrer" })
-    .then(function (r) { if (!r.ok) throw new Error("gone"); return r.json(); })
-    .then(draw)
-    .catch(function (e) {
-      if (e && e.message === "gone") return unavailable();
-      show(add(el("header"), el("h1", "", "This page couldn't load"), el("p", "soft", "Check your connection and try again.")));
-    });
+  function load(note) {
+    return fetch(API + "/s/" + code + ".json", { referrerPolicy: "no-referrer", cache: note ? "no-store" : "default" })
+      .then(function (r) { if (!r.ok) throw new Error("gone"); return r.json(); })
+      .then(function (d) { draw(d, note); if (note) { var f = document.getElementById("approve-name") || document.getElementById("approval"); if (f) f.scrollIntoView({ block: "center" }); } })
+      .catch(function (e) {
+        if (e && e.message === "gone") return unavailable();
+        show(add(el("header"), el("h1", "", "This page couldn't load"), el("p", "soft", "Check your connection and try again.")));
+      });
+  }
+  load();
   window.addEventListener("hashchange", function () { location.reload(); });
 })();
 </script>
