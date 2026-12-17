@@ -325,3 +325,19 @@ html { scroll-padding-top: 80px; }
 
 .vote[hidden] { display: none !important; }
 .vision p b { color: var(--fg); font-weight: 500; }
+/* How we work */
+.approach { width: min(1072px, 100% - 48px); margin: 48px auto 0; padding: 40px 0 8px; border-top: 1px solid var(--line); }
+.approach-head { max-width: 760px; }
+.approach-head .eyebrow { margin-top: 0; }
+.approach h2 { font-size: 28px; line-height: 1.25; font-weight: 500; margin: 0 0 12px; }
+.approach .lead { font-size: 18px; color: var(--muted); margin: 0; }
+.approach-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.approach-grid div { background: var(--card); border-radius: 16px; padding: 18px 20px; }
+.approach-grid h3 { font-size: 16px; font-weight: 500; margin: 0 0 6px; color: var(--brand); }
+.approach-grid p { margin: 0; color: var(--muted); }
+.approach-next { margin-top: 24px; max-width: 760px; }
+.approach-next p { color: var(--muted); margin: 0 0 12px; }
+.approach-next .eyebrow { color: var(--brand); margin-bottom: 6px; }
+.approach .own { color: var(--fg); font-weight: 500; }
+@media (max-width: 1000px) { .approach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .approach { width: calc(100% - 32px); margin-top: 32px; padding-top: 28px; } .approach h2 { font-size: 22px; } .approach-grid { grid-template-columns: 1fr; } }
