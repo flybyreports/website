@@ -27,6 +27,21 @@ a{color:var(--brand)}.btn{display:inline-block;margin-top:12px;padding:9px 14px;
 .approve input:focus-visible,.approve button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .err{color:var(--ink);font-weight:600;border-left:4px solid var(--ink);padding-left:10px}
 .done{margin:0;padding:12px 14px;border-radius:10px;background:var(--okbg);color:var(--ok);font-weight:600}.done.old{background:var(--line);color:var(--ink)}.done span{display:block;font-weight:400;margin-top:4px}.done[tabindex]:focus{outline:none}
+/* Payment request: only drawn when the service sends `payment`. Sits outside the reports. */
+/* "Report this page": at the foot of every payment page. */
+.report{margin-top:28px;text-align:center;font-size:14px}.report summary{display:inline-block;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;line-height:44px;padding:0 8px}
+.report form,.report .done{text-align:left;max-width:460px;margin:8px auto 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.report fieldset{border:0;margin:0;padding:0}.report legend{font-weight:600;margin-bottom:6px;font-size:16px}.report label{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:16px}
+.report input[type=radio]{width:20px;height:20px;margin:2px 0 0;flex:none}.report .email{display:block;margin-top:14px}.report .email span{display:block;font-weight:600;margin-bottom:6px}
+.report input[type=email]{display:block;width:100%;min-height:48px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:10px}
+.report button{display:block;width:100%;min-height:48px;margin-top:14px;padding:10px 18px;font:inherit;font-weight:600;color:var(--ink);background:var(--line);border:0;border-radius:10px;cursor:pointer}.report button:disabled{opacity:.6;cursor:progress}
+.report summary:focus-visible,.report input:focus-visible,.report button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.report .done{color:var(--ok);background:var(--okbg);border-color:var(--okbg);font-weight:600;font-size:16px}.report .done span{display:block;font-weight:400;margin-top:4px}
+.payarea .amt{font-size:34px;font-weight:700;line-height:1.2;margin:6px 0 2px}.payarea h3{margin:18px 0 4px}
+.payarea .done{margin:12px 0 0;white-space:normal}
+.paybtn{display:block;width:100%;max-width:420px;min-height:48px;margin-top:14px;padding:12px 18px;text-align:center;font-weight:600;text-decoration:none;color:var(--card);background:var(--brand);border-radius:10px}
+.paybtn:focus-visible,.jump:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.jump{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:52px;padding:8px 16px;margin:12px 0 0;font:inherit;font-weight:600;color:var(--brand);text-align:left;cursor:pointer}.jump span{color:var(--ink);font-weight:400}
 footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
 /* A company's own report colour (sent by the service as `look`, only when the company chose one).
    Words and links use the darkened --look-ink, which is tuned for white, so it is used in light mode only;
@@ -34,11 +49,13 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
 :root.look{--brand:var(--look-ink)}
 @media (prefers-color-scheme:dark){:root.look{--brand:#a895ff}}
 .look .btn{background:var(--look-fill);color:var(--look-on-fill);border-color:var(--look-fill)}
+.look .paybtn{background:var(--look-fill);color:var(--look-on-fill)}
 </style></head>
 <body><main id="page"><p class="soft" id="wait">Loading…</p></main>
 <noscript><main><h1>This page needs JavaScript</h1><p class="soft">Turn JavaScript on in your browser to see the shared job.</p></main></noscript>
 <script>
-// A client link: the code after the # names one shared job. The job is fetched from the Flyby service and drawn here.
+// A client link: the code after the # names one shared job, or one payment request. The same file is served at
+// flybyreports.com/cloud/ (job links) and flybyreports.com/pay/ (payment links). The job is fetched from the Flyby service and drawn here.
 // Everything is put on the page as text, never as HTML, so nothing typed into a report can run as code.
 (function () {
   var API = "https://flyby-team.boogli.workers.dev";
@@ -169,8 +186,89 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
     s.setProperty("--look-ink", "#" + l.ink); s.setProperty("--look-fill", "#" + l.colour); s.setProperty("--look-on-fill", "#" + l.textOn);
     document.documentElement.classList.add("look");
   }
+  // ---- Payment request ----
+  // Only when the service sends `payment`. Amounts are whole cents. The page takes no input about payment and never says a
+  // payment happened online; "Pay online" opens the company's own page, whose address is checked again here.
+  function money(c) { c = typeof c === "number" && isFinite(c) && c > 0 ? Math.floor(c) : 0; return "$" + ((c - c % 100) / 100).toLocaleString("en-US") + "." + String(c % 100).padStart(2, "0"); }
+  function payTo(l) {
+    if (!l || typeof l.url !== "string" || /[\s"'<>\\`]/.test(l.url) || !/^https:\/\/[^\/?#@]+([\/?#]|$)/i.test(l.url)) return null;
+    var u; try { u = new URL(l.url); } catch (e) { return null; }
+    if (u.protocol !== "https:" || u.username || u.password || !/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/i.test(u.hostname)) return null;
+    return { href: u.href, host: u.host };
+  }
+  var WAYS = { check: "check", cash: "cash", card: "card", bank: "bank transfer" };
+  function payDay(d) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");
+    return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }) : "";
+  }
+  function paymentArea(p, company) {
+    var paid = p.state === "paid", c = el("section", "card payarea"), h = el("h2", "", paid ? "Payment complete" : "Payment request");
+    c.id = "payment"; h.id = "payment-title"; c.setAttribute("aria-labelledby", "payment-title");
+    add(c, h, el("div", "amt", money(paid ? p.amountCents : p.leftCents)), p.what ? el("p", "", p.what) : null);
+    if (paid) {
+      var done = el("p", "done", "Paid. Thank you."), lines = el("span"); done.setAttribute("role", "status");
+      (p.payments || []).forEach(function (x, i) { if (i) lines.appendChild(el("br")); lines.appendChild(document.createTextNode(money(x.amountCents) + " by " + (WAYS[x.method] || "check") + (payDay(x.receivedOn) ? " on " + payDay(x.receivedOn) : ""))); });
+      return add(c, add(done, lines));
+    }
+    if (p.receivedCents > 0) add(c, add(el("p", "done", money(p.receivedCents) + " received"), el("span", "", "of " + money(p.amountCents))));
+    var to = payTo(p.link);
+    if (to) {
+      var a = el("a", "paybtn", "Pay online"); a.href = to.href; a.target = "_blank"; a.rel = "noopener noreferrer";
+      add(c, a, el("p", "soft", "Opens " + to.host + ", " + company + "'s own payment page."));
+    }
+    if (p.how) add(c, el("h3", "", to ? "Other ways to pay" : "How to pay"), el("p", "", p.how));
+    if (!to && !p.how) add(c, el("p", "", "Contact " + company + " to arrange payment."));
+    return add(c, el("p", "soft", "Questions? Reply to the message this link came in."));
+  }
+  function payJump(p, area) {
+    var b = el("button", "jump"); b.type = "button";
+    add(b, el("span", "", p.state === "paid" ? "Paid" : "Payment requested"), document.createTextNode((p.state === "paid" ? "Thank you" : money(p.leftCents)) + " \u2193"));
+    b.addEventListener("click", function () { area.scrollIntoView({ behavior: "smooth", block: "start" }); area.setAttribute("tabindex", "-1"); area.focus({ preventScroll: true }); });
+    return b;
+  }
+  function payGone() {
+    document.title = "Payment request not available · Flyby Reports";
+    show(add(el("header"), el("h1", "", "This payment request is no longer available"), el("p", "soft", "Ask the company that sent it if you have a question.")), reportForm());
+  }
+  // "Report this page": a small form at the foot of every payment page. The report goes to Flyby Reports; the page says
+  // only that, never more. Nothing is sent until the person presses Send report.
+  var REASONS = [["scam", "It looks like a scam or a fake payment page"], ["unknown", "I don't know this company or didn't expect this"], ["other", "Something else is wrong"]];
+  function reportForm() {
+    var box = el("details", "report"), sum = el("summary", "", "Report this page"), form = el("form"), set = el("fieldset"), err = el("p", "err");
+    box.id = "report"; form.noValidate = true; err.setAttribute("role", "alert"); err.hidden = true; err.id = "report-error";
+    add(set, el("legend", "", "What's wrong with this page?"), err);
+    REASONS.forEach(function (r) {
+      var l = el("label"), i = el("input"); i.type = "radio"; i.name = "reason"; i.value = r[0];
+      add(l, i, el("span", "", r[1])); set.appendChild(l);
+    });
+    var lab = el("label", "email"), lspan = el("span", "", "Your email (optional, if you'd like a reply)"), mail = el("input"), button = el("button", "", "Send report");
+    lab.htmlFor = "report-email"; mail.type = "email"; mail.id = "report-email"; mail.name = "email"; mail.maxLength = 200; mail.autocomplete = "email"; button.type = "submit";
+    add(form, set, add(lab, lspan), mail, button, el("p", "soft", "This goes to Flyby Reports, the app the company uses. The company isn't told who sent it."));
+    add(box, sum, form);
+    function problem(t) { err.textContent = t; err.hidden = false; }
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (button.disabled) return;
+      var picked = form.querySelector("input[name=reason]:checked");
+      if (!picked) return problem("Choose what's wrong with this page.");
+      err.hidden = true; button.disabled = true;
+      fetch(API + "/s/" + code + "/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reason: picked.value, email: mail.value.trim() }), referrerPolicy: "no-referrer" })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) {
+          if (r.ok && b && b.ok) { var done = add(el("p", "done", "Thank you. Your report was sent to Flyby Reports."), el("span", "", "The company isn't told who sent it.")); done.setAttribute("role", "status"); form.replaceWith(done); return; }
+          button.disabled = false; problem(b && typeof b.error === "string" && b.error ? b.error : "Your report wasn't sent. Try again.");
+        }); })
+        .catch(function () { button.disabled = false; problem("Couldn't reach Flyby Reports. Check your connection and try again."); });
+    });
+    return box;
+  }
   function draw(d, note) {
     look(d.look);
+    var p = d.payment && typeof d.payment === "object" ? d.payment : null;
+    if (d.paymentOnly) {
+      if (!p) return payGone();
+      document.title = "Payment request · " + d.company;
+      return show(add(el("header"), el("div", "co", d.company), el("h1", "", "Payment request")), paymentArea(p, d.company), reportForm());
+    }
     document.title = d.job.name + " · " + d.company;
     var head = add(el("header"), el("div", "co", d.company), el("h1", "", d.job.name), d.job.address ? el("div", "soft", d.job.address) : null);
     var a = d.approval && typeof d.approval === "object" && d.approval.asked ? d.approval : null, placed = false;
@@ -179,6 +277,8 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
       if (a && a.report === i) { var area = approvalArea(a, note); if (area) { c.appendChild(area); placed = area.querySelector("form") !== null; } }
       return c;
     }));
+    // The payment area, right after the reports (as on the page the service draws); a button at the top jumps to it.
+    if (p) { var pa = paymentArea(p, d.company); parts.push(pa); if (d.reports.length) head.appendChild(payJump(p, pa)); }
     // Approved, but that report is no longer on the link.
     if (a && a.at && (a.report == null || !d.reports[a.report])) { var gone = approvalArea(a, null, true); if (gone) parts.push(add(el("section", "card"), gone)); }
     // A message from approving that has no form to sit beside (the report changed and there is nothing to approve now).
@@ -188,17 +288,21 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
       d.photos.forEach(function (p) { var a = el("a"), i = el("img"); a.href = p.url; i.loading = "lazy"; i.alt = p.caption || "Job photo"; i.src = p.url; a.appendChild(i); enlarge(a, p.url, p.caption); g.appendChild(a); });
       parts.push(add(el("section", "card"), el("h2", "", "Photos"), el("div", "soft", d.photos.length + " from this job"), g));
     }
-    if (!d.reports.length && !d.photos.length) parts.push(add(el("section", "card"), el("p", "soft", "Nothing has been shared for this job yet. Reports appear here once they're finished.")));
+    if (!d.reports.length && !d.photos.length && !p) parts.push(add(el("section", "card"), el("p", "soft", "Nothing has been shared for this job yet. Reports appear here once they're finished.")));
+    if (p) parts.push(reportForm());
     show.apply(null, parts);
   }
   var code = (location.hash || "").replace(/^#\/?/, "");
-  if (!/^[a-f0-9]{40}$/.test(code)) return unavailable();
+  // A job's link (40 hex), or a payment link: "<company>-<CODE>" (12 letters and digits; the company part is only for people).
+  if (!/^[a-f0-9]{40}$/.test(code) && !/^([A-Za-z0-9-]{0,80}-)?[A-Za-z0-9]{12}$/.test(code)) return unavailable();
   function load(note) {
     return fetch(API + "/s/" + code + ".json", { referrerPolicy: "no-referrer", cache: note ? "no-store" : "default" })
-      .then(function (r) { if (!r.ok) throw new Error("gone"); return r.json(); })
+      .then(function (r) { if (r.status === 410) throw new Error("payment"); if (r.status === 429) throw new Error("tries"); if (!r.ok) throw new Error("gone"); return r.json(); })
       .then(function (d) { draw(d, note); if (note) { var f = document.getElementById("approve-name") || document.getElementById("approval"); if (f) f.scrollIntoView({ block: "center" }); } })
       .catch(function (e) {
         if (e && e.message === "gone") return unavailable();
+        if (e && e.message === "payment") return payGone();
+        if (e && e.message === "tries") return show(add(el("header"), el("h1", "", "Too many tries"), el("p", "soft", "Wait a few minutes, then open the link again.")));
         show(add(el("header"), el("h1", "", "This page couldn't load"), el("p", "soft", "Check your connection and try again.")));
       });
   }
